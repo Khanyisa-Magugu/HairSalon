@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khanyisa Hair Salon</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root {
+    --pink:       #F4A7B9;
+    --pink-deep:  #E07A95;
+    --pink-soft:  #FAD4DF;
+    --pink-pale:  #FFF0F4;
+    --pink-blush: #FDEEF3;
+    --rose:       #C9566F;
+    --white:      #FFFFFF;
+    --off-white:  #FDF8F9;
+    --text-dark:  #3B2A30;
+    --text-mid:   #7A5F66;
+    --text-light: #B89AA2;
+    --shadow:     rgba(196,100,130,0.12);
+  }
+  *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--white); color:var(--text-dark); overflow-x:hidden; cursor:none; }
+
+  /* CURSOR */
+  .cursor { width:10px; height:10px; background:var(--pink-deep); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9999; }
+  .cursor-ring { width:36px; height:36px; border:1.5px solid var(--pink-deep); border-radius:50%; position:fixed; top:0; left:0; pointer-events:none; z-index:9998; opacity:.5; transition:width .3s,height .3s; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:24px 7vw; display:flex; justify-content:space-between; align-items:center; transition:all .4s; }
+  nav.scrolled { background:rgba(255,255,255,.96); backdrop-filter:blur(12px); padding:16px 7vw; box-shadow:0 1px 32px var(--shadow); }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:22px; font-weight:500; letter-spacing:.06em; color:var(--text-dark); text-decoration:none; }
+  .nav-logo span { color:var(--pink-deep); font-style:italic; }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a { font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-mid); text-decoration:none; font-weight:500; transition:color .3s; cursor:none; }
+  .nav-links a:hover { color:var(--pink-deep); }
+  .nav-book { background:var(--pink-deep); color:var(--white); padding:12px 28px; font-size:11px; letter-spacing:.15em; text-transform:uppercase; font-weight:500; text-decoration:none; border-radius:40px; transition:all .3s; cursor:none; box-shadow:0 4px 18px rgba(224,122,149,.35); }
+  .nav-book:hover { background:var(--rose); transform:translateY(-1px); }
+
+  /* HERO */
+  .hero { min-height:100vh; background:linear-gradient(145deg,var(--pink-blush) 0%,var(--white) 55%,var(--pink-pale) 100%); display:flex; align-items:center; position:relative; overflow:hidden; padding:0 7vw; }
+  .hdc { position:absolute; border-radius:50%; pointer-events:none; }
+  .hdc1 { width:520px; height:520px; background:radial-gradient(circle,rgba(244,167,185,.18) 0%,transparent 70%); top:-100px; right:-80px; }
+  .hdc2 { width:320px; height:320px; background:radial-gradient(circle,rgba(244,167,185,.12) 0%,transparent 70%); bottom:-60px; left:15%; }
+  .hero-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; width:100%; max-width:1200px; margin:0 auto; padding-top:100px; }
+  .hero-tag { display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.35em; text-transform:uppercase; color:var(--pink-deep); font-weight:500; margin-bottom:24px; opacity:0; animation:fadeUp .8s .2s forwards; }
+  .hero-tag::before { content:''; width:32px; height:1px; background:var(--pink-deep); }
+  h1.hero-title { font-family:'Playfair Display',serif; font-size:clamp(46px,5.5vw,78px); font-weight:400; line-height:1.08; color:var(--text-dark); margin-bottom:20px; opacity:0; animation:fadeUp .9s .4s forwards; }
+  h1.hero-title em { font-style:italic; color:var(--pink-deep); }
+  .hero-sub { font-size:15px; line-height:1.8; color:var(--text-mid); font-weight:300; max-width:420px; margin-bottom:40px; opacity:0; animation:fadeUp .9s .6s forwards; }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:fadeUp .9s .8s forwards; }
+  .btn-pink { background:var(--pink-deep); color:var(--white); padding:16px 40px; border-radius:40px; font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:500; text-decoration:none; display:inline-block; cursor:none; box-shadow:0 6px 24px rgba(224,122,149,.4); transition:all .3s; }
+  .btn-pink:hover { background:var(--rose); transform:translateY(-2px); }
+  .btn-ghost { background:transparent; color:var(--text-dark); padding:16px 40px; border-radius:40px; font-size:12px; letter-spacing:.15em; text-transform:uppercase; font-weight:500; text-decoration:none; display:inline-block; cursor:none; border:1.5px solid rgba(244,167,185,.6); transition:all .3s; }
+  .btn-ghost:hover { border-color:var(--pink-deep); color:var(--pink-deep); }
+  .hero-stats { display:flex; gap:32px; margin-top:52px; opacity:0; animation:fadeUp .9s 1s forwards; }
+  .hstat-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:500; color:var(--text-dark); line-height:1; }
+  .hstat-num span { color:var(--pink-deep); }
+  .hstat-lbl { font-size:11px; color:var(--text-light); letter-spacing:.1em; text-transform:uppercase; margin-top:4px; }
+
+  /* HERO COLLAGE */
+  .hero-collage { position:relative; height:580px; opacity:0; animation:fadeIn 1.2s .5s forwards; }
+  .hc-img { position:absolute; border-radius:20px; overflow:hidden; box-shadow:0 16px 48px var(--shadow); }
+  .hc-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hc1 { width:62%; height:400px; top:0; right:0; border-radius:24px 24px 24px 60px; }
+  .hc2 { width:46%; height:280px; bottom:0; left:0; border-radius:60px 24px 24px 24px; }
+  .hc3 { width:30%; height:190px; top:55%; right:58%; border-radius:20px; }
+  .hc-badge { position:absolute; bottom:30px; right:20px; background:var(--white); border-radius:16px; padding:14px 20px; box-shadow:0 8px 28px var(--shadow); display:flex; align-items:center; gap:12px; z-index:2; }
+  .hc-badge-num { font-family:'Playfair Display',serif; font-size:20px; font-weight:500; color:var(--text-dark); line-height:1; }
+  .hc-badge-sub { font-size:10px; color:var(--text-light); text-transform:uppercase; letter-spacing:.1em; }
+
+  /* SERVICES */
+  .services { padding:110px 7vw; background:var(--white); }
+  .sec-header { text-align:center; margin-bottom:72px; }
+  .sec-tag { display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.35em; text-transform:uppercase; color:var(--pink-deep); font-weight:500; margin-bottom:16px; }
+  .sec-tag::before,.sec-tag::after { content:''; width:28px; height:1px; background:var(--pink); }
+  h2.sec-title { font-family:'Playfair Display',serif; font-size:clamp(32px,4vw,52px); font-weight:400; color:var(--text-dark); line-height:1.15; }
+  h2.sec-title em { font-style:italic; color:var(--pink-deep); }
+  .sec-sub { font-size:14px; color:var(--text-mid); margin-top:14px; font-weight:300; max-width:480px; margin-left:auto; margin-right:auto; line-height:1.8; }
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .srv-card { background:var(--white); border-radius:24px; overflow:hidden; box-shadow:0 4px 24px var(--shadow); transition:all .4s cubic-bezier(.25,.46,.45,.94); cursor:none; border:1px solid rgba(244,167,185,.15); }
+  .srv-card:hover { transform:translateY(-8px); box-shadow:0 20px 56px rgba(196,100,130,.18); }
+  .srv-img { height:240px; overflow:hidden; position:relative; background:var(--pink-soft); }
+  .srv-img-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform .6s cubic-bezier(.25,.46,.45,.94); }
+  .srv-card:hover .srv-img-bg { transform:scale(1.07); }
+  .srv-img-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(59,42,48,.3) 0%,transparent 60%); z-index:1; }
+  .srv-img-badge { position:absolute; top:14px; right:14px; background:rgba(255,255,255,.92); border-radius:30px; padding:6px 14px; font-size:11px; font-weight:500; color:var(--pink-deep); letter-spacing:.05em; z-index:2; }
+  .srv-img-icon { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:52px; z-index:0; opacity:0.25; }
+  .srv-body { padding:24px 26px 28px; }
+  .srv-name { font-family:'Playfair Display',serif; font-size:22px; font-weight:500; color:var(--text-dark); margin-bottom:8px; }
+  .srv-desc { font-size:13px; line-height:1.75; color:var(--text-mid); font-weight:300; margin-bottom:20px; }
+  .srv-footer { display:flex; justify-content:space-between; align-items:center; padding-top:18px; border-top:1px solid var(--pink-soft); }
+  .srv-price { font-family:'Playfair Display',serif; font-size:26px; font-weight:500; color:var(--pink-deep); }
+  .srv-price small { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--text-light); font-weight:400; }
+  .srv-dur { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-light); letter-spacing:.08em; text-transform:uppercase; }
+  .srv-dur svg { width:14px; height:14px; stroke:var(--pink); fill:none; stroke-width:2; }
+
+  /* BOOKING */
+  .booking { padding:110px 7vw; background:linear-gradient(155deg,var(--pink-blush) 0%,var(--white) 50%,var(--pink-pale) 100%); position:relative; overflow:hidden; }
+  .bk-deco { position:absolute; border-radius:50%; pointer-events:none; }
+  .bkd1 { width:400px; height:400px; background:radial-gradient(circle,rgba(244,167,185,.12) 0%,transparent 70%); top:-80px; right:-60px; }
+  .bkd2 { width:280px; height:280px; background:radial-gradient(circle,rgba(244,167,185,.10) 0%,transparent 70%); bottom:-40px; left:10%; }
+  .bk-inner { display:grid; grid-template-columns:1fr 1.1fr; gap:72px; align-items:start; position:relative; z-index:1; max-width:1200px; margin:0 auto; }
+  .bk-note { font-size:14px; line-height:1.85; color:var(--text-mid); font-weight:300; margin-top:20px; max-width:360px; }
+  .bk-features { margin-top:40px; display:flex; flex-direction:column; gap:16px; }
+  .bk-feat { display:flex; align-items:center; gap:14px; font-size:13px; color:var(--text-dark); font-weight:400; }
+  .bk-feat-dot { width:32px; height:32px; border-radius:50%; flex-shrink:0; background:var(--pink-soft); display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .bk-form-card { background:var(--white); border-radius:28px; padding:48px 44px; box-shadow:0 8px 48px rgba(196,100,130,.13); border:1px solid rgba(244,167,185,.2); }
+  .form-card-title { font-family:'Playfair Display',serif; font-size:28px; font-weight:500; color:var(--text-dark); margin-bottom:6px; }
+  .form-card-sub { font-size:12px; color:var(--text-light); margin-bottom:36px; letter-spacing:.05em; }
+
+  /* STEPS */
+  .steps { display:flex; gap:0; margin-bottom:36px; position:relative; }
+  .steps::before { content:''; position:absolute; top:15px; left:20px; right:20px; height:1px; background:var(--pink-soft); z-index:0; }
+  .step-i { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; position:relative; z-index:1; }
+  .step-circle { width:30px; height:30px; border-radius:50%; border:2px solid var(--pink-soft); background:var(--white); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--text-light); transition:all .3s; }
+  .step-i.active .step-circle { background:var(--pink-deep); border-color:var(--pink-deep); color:var(--white); }
+  .step-i.done .step-circle { background:var(--pink-soft); border-color:var(--pink); color:var(--pink-deep); }
+  .step-lbl { font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-light); }
+  .step-i.active .step-lbl { color:var(--pink-deep); }
+
+  /* FORM */
+  .form-step { display:none; }
+  .form-step.active { display:block; animation:fadeUp .4s ease forwards; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-group { display:flex; flex-direction:column; gap:7px; margin-bottom:14px; }
+  .form-label { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--pink-deep); font-weight:500; }
+  .form-input,.form-select,.form-textarea { border:1.5px solid var(--pink-soft); background:var(--off-white); color:var(--text-dark); padding:13px 16px; font-family:'DM Sans',sans-serif; font-size:13px; outline:none; transition:all .3s; width:100%; border-radius:10px; appearance:none; -webkit-appearance:none; }
+  .form-select { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23E07A95' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-color:var(--off-white); cursor:none; }
+  .form-input:focus,.form-select:focus,.form-textarea:focus { border-color:var(--pink-deep); background:var(--white); box-shadow:0 0 0 3px rgba(244,167,185,.2); }
+  .form-input::placeholder,.form-textarea::placeholder { color:var(--text-light); }
+  .form-textarea { resize:none; height:78px; }
+
+  /* SERVICE SELECT — MULTI */
+  .srv-select { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:6px; }
+  .srv-opt { padding:13px 14px; border:1.5px solid var(--pink-soft); background:var(--off-white); border-radius:12px; cursor:none; transition:all .25s; position:relative; }
+  .srv-opt:hover { border-color:var(--pink); background:var(--pink-blush); }
+  .srv-opt.selected { border-color:var(--pink-deep); background:var(--pink-blush); }
+  .srv-opt.selected::after { content:'✓'; position:absolute; top:10px; right:12px; color:var(--pink-deep); font-size:13px; font-weight:700; }
+  .srv-opt-name { font-size:12px; font-weight:500; color:var(--text-dark); margin-bottom:2px; padding-right:18px; }
+  .srv-opt-price { font-family:'Playfair Display',serif; font-size:15px; color:var(--pink-deep); }
+
+  /* RUNNING TOTAL */
+  .running-total { text-align:right; font-family:'Playfair Display',serif; font-size:17px; color:var(--pink-deep); margin-bottom:14px; min-height:26px; font-weight:500; transition:all 0.3s; }
+  .running-total span { font-size:11px; font-family:'DM Sans',sans-serif; color:var(--text-light); margin-right:6px; }
+
+  /* STYLIST */
+  .stylist-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+  .stylist-opt { padding:14px 10px; border:1.5px solid var(--pink-soft); background:var(--off-white); border-radius:14px; cursor:none; transition:all .25s; text-align:center; }
+  .stylist-opt:hover { border-color:var(--pink); background:var(--pink-blush); }
+  .stylist-opt.selected { border-color:var(--pink-deep); background:var(--pink-blush); }
+  .sty-av { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--pink-soft),var(--pink)); margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:18px; color:var(--white); overflow:hidden; }
+  .sty-av img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+  .sty-name { font-size:11px; font-weight:500; color:var(--text-dark); margin-bottom:2px; }
+  .sty-spec { font-size:9px; color:var(--text-light); letter-spacing:.08em; text-transform:uppercase; }
+  .sty-stars { font-size:10px; color:var(--pink-deep); margin-top:4px; }
+
+  /* CALENDAR */
+  .cal-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .cal-nav-btn { width:30px; height:30px; border:1.5px solid var(--pink-soft); background:transparent; border-radius:50%; color:var(--pink-deep); cursor:none; display:flex; align-items:center; justify-content:center; font-size:16px; transition:all .2s; }
+  .cal-nav-btn:hover { background:var(--pink-soft); }
+  .cal-month { font-family:'Playfair Display',serif; font-size:16px; color:var(--text-dark); }
+  .date-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:14px; }
+  .day-hdr { text-align:center; font-size:9px; letter-spacing:.1em; color:var(--text-light); text-transform:uppercase; padding:4px 0 8px; }
+  .date-cell { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-dark); cursor:none; border-radius:8px; transition:all .2s; border:1.5px solid transparent; }
+  .date-cell:hover:not(.disabled):not(.empty) { background:var(--pink-soft); color:var(--pink-deep); }
+  .date-cell.selected { background:var(--pink-deep); color:var(--white); font-weight:600; }
+  .date-cell.today { border-color:var(--pink); color:var(--pink-deep); }
+  .date-cell.disabled { color:var(--pink-soft); cursor:default; }
+  .date-cell.empty { cursor:default; }
+  .time-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+  .time-slot { padding:10px 4px; border:1.5px solid var(--pink-soft); background:var(--off-white); text-align:center; font-size:12px; color:var(--text-dark); cursor:none; transition:all .2s; border-radius:10px; }
+  .time-slot:hover:not(.unavailable) { border-color:var(--pink); background:var(--pink-blush); color:var(--pink-deep); }
+  .time-slot.selected { background:var(--pink-deep); border-color:var(--pink-deep); color:var(--white); font-weight:600; }
+  .time-slot.unavailable { opacity:.3; cursor:default; text-decoration:line-through; }
+
+  /* SUMMARY */
+  .bk-summary { background:var(--pink-blush); border:1.5px solid var(--pink-soft); border-radius:16px; padding:22px; margin-bottom:20px; }
+  .sum-title { font-family:'Playfair Display',serif; font-size:17px; color:var(--pink-deep); margin-bottom:14px; font-weight:500; }
+  .sum-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(244,167,185,.3); font-size:12px; }
+  .sum-row:last-child { border-bottom:none; }
+  .sum-key { color:var(--text-mid); }
+  .sum-val { color:var(--text-dark); font-weight:500; text-align:right; max-width:220px; }
+  .sum-total .sum-key { font-weight:600; color:var(--text-dark); }
+  .sum-total .sum-val { font-family:'Playfair Display',serif; font-size:20px; color:var(--pink-deep); }
+  .form-nav { display:flex; gap:12px; margin-top:20px; }
+  .btn-fn,.btn-fb,.btn-fc { flex:1; padding:15px; border-radius:40px; font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; letter-spacing:.15em; text-transform:uppercase; cursor:none; transition:all .3s; border:none; }
+  .btn-fn,.btn-fc { background:var(--pink-deep); color:var(--white); box-shadow:0 4px 18px rgba(224,122,149,.35); }
+  .btn-fn:hover,.btn-fc:hover { background:var(--rose); }
+  .btn-fb { background:transparent; border:1.5px solid var(--pink-soft); color:var(--text-mid); }
+  .btn-fb:hover { border-color:var(--pink-deep); color:var(--pink-deep); }
+  .btn-fn:disabled,.btn-fc:disabled { opacity:.6; cursor:default; }
+  .sending-state { display:flex; align-items:center; justify-content:center; gap:10px; }
+  .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:var(--white); border-radius:50%; animation:spin .7s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* SUCCESS */
+  .bk-success { text-align:center; padding:16px 0; display:none; }
+  .success-ring { width:80px; height:80px; border-radius:50%; border:2px solid var(--pink); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-size:32px; animation:scaleIn .5s cubic-bezier(.34,1.56,.64,1) forwards; }
+  .success-ttl { font-family:'Playfair Display',serif; font-size:28px; color:var(--text-dark); margin-bottom:8px; }
+  .success-sub { font-size:13px; color:var(--text-mid); margin-bottom:24px; line-height:1.8; }
+  .success-ref { font-size:13px; color:var(--pink-deep); letter-spacing:.15em; margin-bottom:28px; padding:10px 20px; border:1.5px solid var(--pink-soft); border-radius:30px; display:inline-block; background:var(--pink-blush); }
+
+  /* TEAM */
+  .team { padding:110px 7vw; background:var(--off-white); }
+  .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:64px; }
+  .team-card { cursor:none; }
+  .team-img { border-radius:24px; aspect-ratio:3/4; overflow:hidden; position:relative; margin-bottom:18px; box-shadow:0 8px 28px var(--shadow); background:linear-gradient(135deg,#FAD4DF,#F4A7B9); }
+  .team-img-inner { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:72px; color:rgba(255,255,255,.55); transition:transform .6s; }
+  .team-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s; }
+  .team-card:hover .team-img img,
+  .team-card:hover .team-img-inner { transform:scale(1.04); }
+  .team-overlay { position:absolute; inset:0; border-radius:24px; background:rgba(244,167,185,.88); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; transition:opacity .4s; }
+  .team-card:hover .team-overlay { opacity:1; }
+  .team-overlay-txt { font-size:13px; color:var(--text-dark); line-height:1.7; text-align:center; }
+  .team-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:500; color:var(--text-dark); margin-bottom:4px; }
+  .team-role { font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--pink-deep); }
+
+  /* TESTIMONIALS */
+  .testimonials { padding:110px 7vw; background:var(--white); }
+
+  /* CLIENT REVIEWS */
+  .client-reviews-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:64px; margin-bottom:16px; }
+  .client-review-card { padding:44px; border-radius:24px; background:var(--pink-blush); border:1px solid rgba(244,167,185,.3); transition:all .3s; }
+  .client-review-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(196,100,130,.15); }
+  .client-review-quote { font-family:'Playfair Display',serif; font-size:80px; color:rgba(224,122,149,.15); line-height:.7; margin-bottom:16px; }
+  .client-review-msg { font-family:'Playfair Display',serif; font-size:19px; font-style:italic; line-height:1.65; color:var(--text-dark); margin-bottom:28px; }
+  .client-review-author { display:flex; align-items:center; gap:14px; }
+  .client-review-av { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--pink-soft),var(--pink-deep)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:17px; color:var(--white); flex-shrink:0; }
+  .client-review-name { font-size:13px; font-weight:500; color:var(--text-dark); }
+  .client-review-date { font-size:10px; color:var(--text-light); margin-top:2px; }
+  .no-reviews { text-align:center; padding:60px; color:var(--text-light); font-family:'Playfair Display',serif; font-size:18px; font-style:italic; margin-top:64px; }
+
+  /* REVIEW FORM */
+  .review-form-wrap { margin-top:56px; }
+  .review-form-card { background:var(--white); border-radius:28px; padding:44px; box-shadow:0 4px 28px var(--shadow); border:1px solid rgba(244,167,185,.2); max-width:680px; margin:0 auto; }
+  .review-form-title { font-family:'Playfair Display',serif; font-size:28px; font-weight:400; color:var(--text-dark); margin-bottom:8px; }
+  .review-form-title em { color:var(--pink-deep); font-style:italic; }
+  .review-form-sub { font-size:13px; color:var(--text-light); margin-bottom:28px; letter-spacing:.05em; }
+  .review-form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .review-form-group { display:flex; flex-direction:column; gap:7px; }
+  .review-label { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--pink-deep); font-weight:600; }
+  .review-input { border:1.5px solid var(--pink-soft); background:var(--off-white); color:var(--text-dark); padding:13px 16px; font-family:'DM Sans',sans-serif; font-size:13px; outline:none; transition:all .3s; width:100%; border-radius:10px; }
+  .review-input:focus { border-color:var(--pink-deep); background:var(--white); box-shadow:0 0 0 3px rgba(244,167,185,.2); }
+  .review-input::placeholder { color:var(--text-light); }
+  .review-textarea { resize:none; height:110px; }
+  .review-submit-btn { margin-top:20px; width:100%; padding:16px; background:var(--pink-deep); color:var(--white); border:none; border-radius:40px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; transition:all .3s; box-shadow:0 4px 18px rgba(224,122,149,.35); }
+  .review-submit-btn:hover { background:var(--rose); transform:translateY(-1px); }
+  .review-submit-btn:disabled { opacity:.6; cursor:default; transform:none; }
+  .review-success { display:none; text-align:center; margin-top:16px; color:var(--pink-deep); font-size:14px; font-weight:500; padding:14px; background:var(--pink-blush); border-radius:10px; border:1px solid var(--pink-soft); }
+
+  /* FOOTER */
+  footer { background:#3B2A30; padding:80px 7vw 36px; }
+  .ft-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; padding-bottom:56px; border-bottom:1px solid rgba(244,167,185,.12); margin-bottom:36px; }
+  .ft-logo { font-family:'Playfair Display',serif; font-size:26px; font-weight:500; color:var(--white); text-decoration:none; display:block; margin-bottom:18px; }
+  .ft-logo span { color:var(--pink); font-style:italic; }
+  .ft-tagline { font-family:'Playfair Display',serif; font-size:15px; font-style:italic; color:rgba(255,255,255,.45); margin-bottom:24px; line-height:1.7; }
+  .ft-social { display:flex; gap:10px; }
+  .ft-soc { width:36px; height:36px; border-radius:50%; border:1px solid rgba(244,167,185,.2); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.45); font-size:13px; text-decoration:none; transition:all .3s; cursor:none; }
+  .ft-soc:hover { background:var(--pink-deep); border-color:var(--pink-deep); color:var(--white); }
+  .ft-col-ttl { font-size:10px; letter-spacing:.3em; text-transform:uppercase; color:var(--pink); font-weight:500; margin-bottom:22px; }
+  .ft-links { list-style:none; }
+  .ft-links li { margin-bottom:11px; }
+  .ft-links a { font-size:13px; color:rgba(255,255,255,.45); text-decoration:none; font-weight:300; transition:color .3s; cursor:none; }
+  .ft-links a:hover { color:var(--pink); }
+  .ft-ci { display:flex; gap:10px; margin-bottom:12px; font-size:12px; color:rgba(255,255,255,.45); align-items:flex-start; line-height:1.6; }
+  .ft-icon { color:var(--pink); flex-shrink:0; }
+  .ft-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  .ft-copy { font-size:11px; color:rgba(255,255,255,.25); }
+  .ft-legal { display:flex; gap:22px; }
+  .ft-legal a { font-size:11px; color:rgba(255,255,255,.25); text-decoration:none; transition:color .3s; cursor:none; }
+  .ft-legal a:hover { color:var(--pink); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes scaleIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  .reveal { opacity:0; transform:translateY(36px); transition:opacity .8s ease,transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:1024px) {
+    .services-grid { grid-template-columns:1fr 1fr; }
+    .team-grid { grid-template-columns:repeat(2,1fr); }
+    .ft-top { grid-template-columns:1fr 1fr; }
+    .hero-inner { grid-template-columns:1fr; }
+    .hero-collage { height:340px; margin-top:24px; }
+    .stylist-grid { grid-template-columns:repeat(2,1fr); }
+    .client-reviews-grid { grid-template-columns:1fr; }
+  }
+  @media(max-width:768px) {
+    nav { padding:18px 20px; }
+    .nav-links { display:none; }
+    .services,.booking,.team,.testimonials { padding:72px 20px; }
+    .services-grid,.bk-inner { grid-template-columns:1fr; }
+    .bk-form-card { padding:28px 22px; }
+    .team-grid { grid-template-columns:1fr 1fr; }
+    footer { padding:56px 20px 28px; }
+    .ft-top { grid-template-columns:1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .time-grid { grid-template-columns:repeat(3,1fr); }
+    .stylist-grid { grid-template-columns:repeat(2,1fr); }
+    .client-reviews-grid { grid-template-columns:1fr; }
+    .review-form-row { grid-template-columns:1fr; }
+    .review-form-card { padding:28px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">KHANYISA <span>HAIR SALON</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Reserve Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hdc hdc1"></div>
+  <div class="hdc hdc2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Hair Atelier · Est. 2018</div>
+      <h1 class="hero-title">Art of<br><em>Beautiful</em><br>Hair</h1>
+      <p class="hero-sub">A sanctuary of style in Johannesburg — where every cut, colour, and treatment is a masterpiece crafted just for you.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-pink">Book Appointment</a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">2.4<span>K</span></div><div class="hstat-lbl">Happy Clients</div></div>
+        <div class="hstat"><div class="hstat-num">12</div><div class="hstat-lbl">Expert Stylists</div></div>
+        <div class="hstat"><div class="hstat-num">4.9<span>★</span></div><div class="hstat-lbl">Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-collage">
+      <div class="hc-img hc1" style="background:linear-gradient(135deg,#FAD4DF,#F4A7B9)">
+        <img src="images/pic1.jpg" alt="Hair cut" onerror="this.style.display='none'">
+      </div>
+      <div class="hc-img hc2" style="background:linear-gradient(135deg,#F4A7B9,#E07A95)">
+        <img src="images/pic3.jpeg" alt="Highlights" onerror="this.style.display='none'">
+      </div>
+      <div class="hc-img hc3" style="background:linear-gradient(135deg,#FDEEF3,#FAD4DF)">
+        <img src="images/pic2.avif" alt="Bridal" onerror="this.style.display='none'">
+      </div>
+      <div class="hc-badge">
+        <div style="font-size:22px">🌸</div>
+        <div><div class="hc-badge-num">500+</div><div class="hc-badge-sub">5-star reviews</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES — loaded dynamically -->
+<section class="services" id="services">
+  <div class="sec-header reveal">
+    <div class="sec-tag">Our Expertise</div>
+    <h2 class="sec-title">Signature <em>Services</em></h2>
+    <p class="sec-sub">Every service is a carefully curated experience — premium products, expert hands, and a space where you feel truly seen.</p>
+  </div>
+  <div class="services-grid" id="servicesGrid">
+    <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);">
+      Loading services... 🌸
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="bk-deco bkd1"></div>
+  <div class="bk-deco bkd2"></div>
+  <div class="bk-inner">
+    <div class="bk-info reveal">
+      <div class="sec-tag" style="justify-content:flex-start">Reserve Your Visit</div>
+      <h2 class="sec-title" style="text-align:left">Book Your<br><em>Experience</em></h2>
+      <p class="bk-note">Step into a space where artistry and care converge. Reserve your appointment in moments — we'll handle the rest with grace.</p>
+      <div class="bk-features">
+        <div class="bk-feat"><div class="bk-feat-dot">✉</div>Instant confirmation email sent to you</div>
+        <div class="bk-feat"><div class="bk-feat-dot">💬</div>Free 15-min consultation included</div>
+        <div class="bk-feat"><div class="bk-feat-dot">☕</div>Complimentary beverage service</div>
+        <div class="bk-feat"><div class="bk-feat-dot">📅</div>Easy rescheduling up to 24hrs prior</div>
+        <div class="bk-feat"><div class="bk-feat-dot">🌸</div>Loyalty points on every visit</div>
+      </div>
+    </div>
+
+    <div class="bk-form-card reveal">
+      <h3 class="form-card-title">Reserve a Seat</h3>
+      <p class="form-card-sub">Complete your booking in 3 simple steps</p>
+      <div class="steps">
+        <div class="step-i active" id="si-1"><div class="step-circle">1</div><div class="step-lbl">Service</div></div>
+        <div class="step-i" id="si-2"><div class="step-circle">2</div><div class="step-lbl">Schedule</div></div>
+        <div class="step-i" id="si-3"><div class="step-circle">3</div><div class="step-lbl">Confirm</div></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="form-step active" id="step-1">
+        <div class="form-group">
+          <label class="form-label">Select Services <span style="color:var(--text-light);font-size:9px;letter-spacing:.1em;">(Choose one or more)</span></label>
+          <!-- Services loaded dynamically -->
+          <div class="srv-select" id="bookingServices">
+            <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-light);font-size:13px;">
+              Loading services... 🌸
+            </div>
+          </div>
+          <div class="running-total" id="runningTotal"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Choose Your Stylist</label>
+          <div class="stylist-grid" id="stylistGrid">
+            <div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-light);font-size:13px;">Loading stylists... 🌸</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="First name" id="firstName"></div>
+          <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Last name" id="lastName"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" placeholder="+27 000 000 0000" id="phone"></div>
+          <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com" id="email"></div>
+        </div>
+        <div class="form-nav"><button class="btn-fn" onclick="goStep(2)">Continue to Schedule →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="form-step" id="step-2">
+        <div class="form-group">
+          <label class="form-label">Select Date</label>
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+            <span class="cal-month" id="calMonth">April 2026</span>
+            <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="date-grid" id="dateGrid"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select Time</label>
+          <div class="time-grid">
+            <div class="time-slot" onclick="pickTime(this)">08:00</div>
+            <div class="time-slot" onclick="pickTime(this)">09:00</div>
+            <div class="time-slot unavailable">10:00</div>
+            <div class="time-slot" onclick="pickTime(this)">11:00</div>
+            <div class="time-slot unavailable">12:00</div>
+            <div class="time-slot" onclick="pickTime(this)">13:00</div>
+            <div class="time-slot" onclick="pickTime(this)">14:00</div>
+            <div class="time-slot unavailable">15:00</div>
+            <div class="time-slot" onclick="pickTime(this)">16:00</div>
+            <div class="time-slot" onclick="pickTime(this)">17:00</div>
+            <div class="time-slot unavailable">18:00</div>
+            <div class="time-slot" onclick="pickTime(this)">19:00</div>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Special Requests (Optional)</label><textarea class="form-textarea" placeholder="Any notes for your stylist…" id="notes"></textarea></div>
+        <div class="form-nav">
+          <button class="btn-fb" onclick="goStep(1)">← Back</button>
+          <button class="btn-fn" onclick="goStep(3)">Review Booking →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="form-step" id="step-3">
+        <div class="bk-summary">
+          <div class="sum-title">🌸 Booking Summary</div>
+          <div class="sum-row"><span class="sum-key">Client</span><span class="sum-val" id="s-name">—</span></div>
+          <div class="sum-row"><span class="sum-key">Services</span><span class="sum-val" id="s-service">—</span></div>
+          <div class="sum-row"><span class="sum-key">Stylist</span><span class="sum-val" id="s-stylist">—</span></div>
+          <div class="sum-row"><span class="sum-key">Date</span><span class="sum-val" id="s-date">—</span></div>
+          <div class="sum-row"><span class="sum-key">Time</span><span class="sum-val" id="s-time">—</span></div>
+          <div class="sum-row"><span class="sum-key">Notes</span><span class="sum-val" id="s-notes">None</span></div>
+          <div class="sum-row sum-total"><span class="sum-key">Total</span><span class="sum-val" id="s-price">—</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">How did you hear about us?</label>
+          <select class="form-select" id="hearAbout">
+            <option value="">Please select…</option>
+            <option>Instagram</option>
+            <option>Friend / Family</option>
+            <option>Google Search</option>
+            <option>Walk-in</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-nav">
+          <button class="btn-fb" onclick="goStep(2)">← Back</button>
+          <button class="btn-fc" id="confirmBtn" onclick="confirmBooking()">Confirm Booking 🌸</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="bk-success" id="bkSuccess">
+        <div class="success-ring">🌸</div>
+        <h3 class="success-ttl">You're Booked!</h3>
+        <p class="success-sub">Your appointment is confirmed!<br>A confirmation email has been sent to your inbox. 📧</p>
+        <div class="success-ref" id="successRef">REF #KHS-2026-XXXX</div>
+        <a href="#" class="btn-pink" onclick="resetForm();return false;">Book Another Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM — loaded dynamically -->
+<section class="team" id="team">
+  <div class="sec-header reveal">
+    <div class="sec-tag">The Artists</div>
+    <h2 class="sec-title">Meet Our <em>Stylists</em></h2>
+  </div>
+  <div class="team-grid" id="teamGrid">
+    <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light);">Loading stylists... 🌸</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="sec-header reveal">
+    <div class="sec-tag">Kind Words</div>
+    <h2 class="sec-title">What Our <em>Clients Say</em></h2>
+  </div>
+  <div id="clientReviews"></div>
+  <div class="review-form-wrap reveal">
+    <div class="review-form-card">
+      <div class="review-form-title">Share Your <em>Experience</em> 🌸</div>
+      <div class="review-form-sub">We'd love to hear from you — leave us a kind word!</div>
+      <div class="review-form-row">
+        <div class="review-form-group">
+          <label class="review-label">First Name</label>
+          <input type="text" class="review-input" id="reviewFirstName" placeholder="Your first name">
+        </div>
+        <div class="review-form-group">
+          <label class="review-label">Last Name</label>
+          <input type="text" class="review-input" id="reviewLastName" placeholder="Your last name">
+        </div>
+      </div>
+      <div class="review-form-group" style="margin-top:14px;">
+        <label class="review-label">Your Message</label>
+        <textarea class="review-input review-textarea" id="reviewMessage" placeholder="Tell us about your experience at Khanyisa Hair Salon…"></textarea>
+      </div>
+      <button class="review-submit-btn" id="reviewSubmitBtn" onclick="submitReview()">Submit Review 🌸</button>
+      <div class="review-success" id="reviewSuccess">✅ Thank you! Your review has been posted 🌸</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <a href="#" class="ft-logo">KHANYISA <span>HAIR SALON</span></a>
+      <p class="ft-tagline">Where artistry meets<br>the beauty of hair.</p>
+      <div class="ft-social">
+        <a href="#" class="ft-soc">𝕏</a>
+        <a href="#" class="ft-soc">in</a>
+        <a href="#" class="ft-soc">◎</a>
+        <a href="#" class="ft-soc">f</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-ttl">Services</div>
+      <ul class="ft-links" id="footerServices">
+        <li><a href="#">Loading...</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-ttl">Salon</div>
+      <ul class="ft-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Loyalty Programme</a></li>
+        <li><a href="#">Gift Cards</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-ttl">Contact</div>
+      <div class="ft-ci"><span class="ft-icon">📍</span><span>12 Sandton Drive, Sandton, Johannesburg, 2196</span></div>
+      <div class="ft-ci"><span class="ft-icon">📞</span><span>+27 11 000 0000</span></div>
+      <div class="ft-ci"><span class="ft-icon">✉</span><span>hello@khanyisasalon.co.za</span></div>
+      <div class="ft-ci"><span class="ft-icon">🕐</span><span>Mon–Sat: 08:00–19:00<br>Sunday: 09:00–16:00</span></div>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span class="ft-copy">© 2026 Khanyisa Hair Salon. All rights reserved.</span>
+    <div class="ft-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// =============================================
+// LOAD SERVICES DYNAMICALLY FROM DATABASE
+// =============================================
+async function loadServices() {
+  try {
+    const res      = await fetch('http://127.0.0.1:8000/api/services');
+    const services = await res.json();
+
+    const gradients = [
+      'linear-gradient(135deg,#FAD4DF,#F4A7B9)',
+      'linear-gradient(135deg,#F4A7B9,#E07A95)',
+      'linear-gradient(135deg,#FDEEF3,#FAD4DF)',
+      'linear-gradient(135deg,#FAD4DF,#F4A7B9)',
+      'linear-gradient(135deg,#FDEEF3,#F4A7B9)',
+      'linear-gradient(135deg,#F4A7B9,#E07A95)',
+    ];
+
+    // ── SERVICES SECTION ──────────────────────
+    const servicesGrid = document.getElementById('servicesGrid');
+    if (services.length === 0) {
+      servicesGrid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-light);padding:40px;">No services available yet.</div>`;
+    } else {
+      servicesGrid.innerHTML = services.map((s, i) => {
+        const photoUrl = s.photo ? `http://127.0.0.1:8000/storage/${s.photo}` : null;
+        const gradient = gradients[i % gradients.length];
+        return `
+          <div class="srv-card reveal">
+            <div class="srv-img" style="background:${gradient}">
+              <span class="srv-img-icon">${s.icon}</span>
+              ${photoUrl ? `<img class="srv-img-bg" src="${photoUrl}" alt="${s.name}" onerror="this.style.display='none'">` : ''}
+              <div class="srv-img-overlay"></div>
+              <div class="srv-img-badge">${s.duration}</div>
+            </div>
+            <div class="srv-body">
+              <h3 class="srv-name">${s.name}</h3>
+              <p class="srv-desc">${s.description}</p>
+              <div class="srv-footer">
+                <div class="srv-price">R${parseFloat(s.price).toLocaleString()} <small>/ session</small></div>
+                <div class="srv-dur">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                  ${s.duration}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+      document.querySelectorAll('#servicesGrid .reveal').forEach(el => obs.observe(el));
+    }
+
+    // ── BOOKING FORM SERVICES ─────────────────
+    const bookingServices = document.getElementById('bookingServices');
+    if (services.length === 0) {
+      bookingServices.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-light);">No services available yet.</div>`;
+    } else {
+      bookingServices.innerHTML = services.map(s => `
+        <div class="srv-opt"
+             data-service="${s.name}"
+             data-price="${s.price}"
+             onclick="selectSrv(this)">
+          <div class="srv-opt-name">${s.name}</div>
+          <div class="srv-opt-price">R${parseFloat(s.price).toLocaleString()}</div>
+        </div>`).join('');
+    }
+
+    // ── FOOTER SERVICES ───────────────────────
+    const footerServices = document.getElementById('footerServices');
+    if (footerServices && services.length > 0) {
+      footerServices.innerHTML = services.map(s =>
+        `<li><a href="#">${s.name}</a></li>`
+      ).join('');
+    }
+
+  } catch(e) {
+    console.error('Error loading services:', e);
+  }
+}
+
+// =============================================
+// LOAD STYLISTS DYNAMICALLY FROM DATABASE
+// =============================================
+let selStylist = 'Any Stylist';
+
+async function loadStylists() {
+  try {
+    const res      = await fetch('http://127.0.0.1:8000/api/stylists');
+    const stylists = await res.json();
+    const teamGrid = document.getElementById('teamGrid');
+    if (stylists.length === 0) {
+      teamGrid.innerHTML = `<div style="text-align:center;color:var(--text-light);padding:40px;grid-column:1/-1;">No stylists added yet.</div>`;
+    } else {
+      teamGrid.innerHTML = stylists.map(s => {
+        const photoUrl = s.photo ? `http://127.0.0.1:8000/storage/${s.photo}` : null;
+        const initials = s.name.charAt(0) + s.surname.charAt(0);
+        return `
+          <div class="team-card reveal">
+            <div class="team-img">
+              ${photoUrl ? `<img src="${photoUrl}" alt="${s.name} ${s.surname}">` : `<div class="team-img-inner">${initials}</div>`}
+              <div class="team-overlay"><p class="team-overlay-txt">${s.specialty}</p></div>
+            </div>
+            <div class="team-name">${s.name} ${s.surname}</div>
+            <div class="team-role">${s.specialty}</div>
+          </div>`;
+      }).join('');
+      document.querySelectorAll('.team-card.reveal').forEach(el => obs.observe(el));
+    }
+    const stylistGrid = document.getElementById('stylistGrid');
+    let html = stylists.map((s, i) => {
+      const photoUrl = s.photo ? `http://127.0.0.1:8000/storage/${s.photo}` : null;
+      return `
+        <div class="stylist-opt ${i === 0 ? 'selected' : ''}" onclick="selectStylist(this)" data-stylist="${s.name} ${s.surname}">
+          <div class="sty-av">${photoUrl ? `<img src="${photoUrl}" alt="${s.name}">` : s.name.charAt(0)}</div>
+          <div class="sty-name">${s.name} ${s.surname}</div>
+          <div class="sty-spec">${s.specialty}</div>
+          <div class="sty-stars">★★★★★</div>
+        </div>`;
+    }).join('');
+    html += `
+      <div class="stylist-opt" onclick="selectStylist(this)" data-stylist="Any Stylist">
+        <div class="sty-av" style="background:linear-gradient(135deg,#FAD4DF,#E07A95);font-size:22px;">✨</div>
+        <div class="sty-name">Any Stylist</div>
+        <div class="sty-spec">Surprise me!</div>
+        <div class="sty-stars">★★★★★</div>
+      </div>`;
+    stylistGrid.innerHTML = html;
+    selStylist = stylists.length > 0 ? `${stylists[0].name} ${stylists[0].surname}` : 'Any Stylist';
+  } catch(e) {
+    console.error('Error loading stylists:', e);
+    document.getElementById('stylistGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--text-light);">Could not load stylists. Please refresh.</div>`;
+  }
+}
+
+// =============================================
+// REVIEWS
+// =============================================
+async function loadReviews() {
+  try {
+    const res     = await fetch('http://127.0.0.1:8000/api/reviews');
+    const reviews = await res.json();
+    const container = document.getElementById('clientReviews');
+    if (reviews.length === 0) {
+      container.innerHTML = `<div class="no-reviews">Be the first to share your experience! 🌸</div>`;
+      return;
+    }
+    container.innerHTML = `
+      <div class="client-reviews-grid">
+        ${reviews.map(r => `
+          <div class="client-review-card">
+            <div class="client-review-quote">"</div>
+            <p class="client-review-msg">${r.message}</p>
+            <div class="client-review-author">
+              <div class="client-review-av">${r.first_name.charAt(0)}</div>
+              <div>
+                <div class="client-review-name">${r.first_name} ${r.last_name}</div>
+                <div class="client-review-date">${new Date(r.created_at).toLocaleDateString('en-ZA',{year:'numeric',month:'long',day:'numeric'})}</div>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+  } catch(e) { console.error('Error loading reviews:', e); }
+}
+
+async function submitReview() {
+  const firstName = document.getElementById('reviewFirstName').value.trim();
+  const lastName  = document.getElementById('reviewLastName').value.trim();
+  const message   = document.getElementById('reviewMessage').value.trim();
+  if (!firstName || !lastName || !message) { alert('Please fill in all fields!'); return; }
+  const btn = document.getElementById('reviewSubmitBtn');
+  btn.textContent = 'Submitting...';
+  btn.disabled    = true;
+  try {
+    const res = await fetch('http://127.0.0.1:8000/api/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ first_name: firstName, last_name: lastName, message: message })
+    });
+    const data = await res.json();
+    if (data.data) {
+      document.getElementById('reviewSuccess').style.display = 'block';
+      document.getElementById('reviewFirstName').value = '';
+      document.getElementById('reviewLastName').value  = '';
+      document.getElementById('reviewMessage').value   = '';
+      loadReviews();
+      setTimeout(() => { document.getElementById('reviewSuccess').style.display = 'none'; }, 4000);
+    }
+  } catch(e) {
+    alert('Something went wrong. Please try again!');
+  } finally {
+    btn.textContent = 'Submit Review 🌸';
+    btn.disabled    = false;
+  }
+}
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+});
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a, button, .srv-card, .srv-opt, .stylist-opt, .date-cell, .time-slot, .team-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width = '52px'; ring.style.height = '52px'; });
+  el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+});
+
+// NAVBAR
+window.addEventListener('scroll', () =>
+  document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 60)
+);
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries =>
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+  }), { threshold: 0.1 }
+);
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// BOOKING STATE
+let selectedServices = [];
+let selDate = '';
+let selTime = '';
+
+function selectSrv(el) {
+  const service = el.dataset.service;
+  const price   = +el.dataset.price;
+  const index   = selectedServices.findIndex(s => s.name === service);
+  if (index > -1) { selectedServices.splice(index, 1); el.classList.remove('selected'); }
+  else { selectedServices.push({ name: service, price: price }); el.classList.add('selected'); }
+  updateRunningTotal();
+}
+
+function updateRunningTotal() {
+  const total   = selectedServices.reduce((sum, s) => sum + s.price, 0);
+  const totalEl = document.getElementById('runningTotal');
+  totalEl.innerHTML = selectedServices.length > 0
+    ? `<span>${selectedServices.length} service(s) selected —</span> R${total.toLocaleString()}`
+    : '';
+}
+
+function selectStylist(el) {
+  document.querySelectorAll('.stylist-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selStylist = el.dataset.stylist;
+}
+
+function pickTime(el) {
+  document.querySelectorAll('.time-slot').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selTime = el.textContent;
+}
+
+// CALENDAR
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let vy = 2026, vm = 3;
+
+function renderCal() {
+  document.getElementById('calMonth').textContent = `${MONTHS[vm]} ${vy}`;
+  const first = new Date(vy, vm, 1).getDay();
+  const days  = new Date(vy, vm + 1, 0).getDate();
+  const tod   = new Date();
+  let h = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(d => `<div class="day-hdr">${d}</div>`).join('');
+  for (let i = 0; i < first; i++) h += `<div class="date-cell empty"></div>`;
+  for (let d = 1; d <= days; d++) {
+    const past  = new Date(vy,vm,d) < new Date(tod.getFullYear(),tod.getMonth(),tod.getDate());
+    const today = d===tod.getDate() && vm===tod.getMonth() && vy===tod.getFullYear();
+    const sel   = selDate === `${d} ${MONTHS[vm]} ${vy}`;
+    let cls = 'date-cell'+(past?' disabled':'')+(today?' today':'')+(sel?' selected':'');
+    h += `<div class="${cls}"${past?'':` onclick="pickDate(this,${d})"`}>${d}</div>`;
+  }
+  document.getElementById('dateGrid').innerHTML = h;
+}
+function pickDate(el, d) {
+  document.querySelectorAll('.date-cell').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selDate = `${d} ${MONTHS[vm]} ${vy}`;
+}
+function changeMonth(dir) {
+  vm += dir;
+  if (vm > 11) { vm = 0; vy++; }
+  if (vm < 0)  { vm = 11; vy--; }
+  renderCal();
+}
+renderCal();
+
+// MULTI STEP FORM
+let curStep = 1;
+function goStep(n) {
+  if (n > curStep) {
+    if (curStep === 1) {
+      if (selectedServices.length === 0) { alert('Please select at least one service.'); return; }
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const ph = document.getElementById('phone').value.trim();
+      const em = document.getElementById('email').value.trim();
+      if (!fn || !ln || !ph || !em) { alert('Please fill in all personal details to continue.'); return; }
+      if (!em.includes('@') || !em.includes('.')) { alert('Please enter a valid email address.'); return; }
+    }
+    if (curStep === 2) {
+      if (!selDate) { alert('Please select a date.'); return; }
+      if (!selTime) { alert('Please select a time slot.'); return; }
+    }
+  }
+  document.getElementById(`step-${curStep}`).classList.remove('active');
+  curStep = n;
+  document.getElementById(`step-${n}`).classList.add('active');
+  for (let i = 1; i <= 3; i++) {
+    const s = document.getElementById(`si-${i}`);
+    s.classList.remove('active', 'done');
+    if (i < n) s.classList.add('done');
+    if (i === n) s.classList.add('active');
+  }
+  if (n === 3) buildSummary();
+}
+
+function buildSummary() {
+  const fn    = document.getElementById('firstName').value.trim();
+  const ln    = document.getElementById('lastName').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+  const total = selectedServices.reduce((sum, s) => sum + s.price, 0);
+  document.getElementById('s-name').textContent    = `${fn} ${ln}`;
+  document.getElementById('s-service').textContent = selectedServices.map(s => s.name).join(', ') || '—';
+  document.getElementById('s-stylist').textContent = selStylist;
+  document.getElementById('s-date').textContent    = selDate || '—';
+  document.getElementById('s-time').textContent    = selTime || '—';
+  document.getElementById('s-notes').textContent   = notes || 'None';
+  document.getElementById('s-price').textContent   = `R${total.toLocaleString()}`;
+}
+
+function confirmBooking() {
+  const ref = 'KHS-2026-' + Math.floor(1000 + Math.random() * 9000);
+  const bookingData = {
+    client_name:  document.getElementById('firstName').value.trim() + ' ' + document.getElementById('lastName').value.trim(),
+    client_email: document.getElementById('email').value.trim(),
+    client_phone: document.getElementById('phone').value.trim(),
+    service:      selectedServices.map(s => s.name).join(', '),
+    stylist:      selStylist,
+    date:         selDate,
+    time:         selTime,
+    notes:        document.getElementById('notes').value.trim() || 'None',
+    reference:    ref,
+    heard_from:   document.getElementById('hearAbout').value || 'Not specified'
+  };
+  const btn = document.getElementById('confirmBtn');
+  btn.innerHTML = '<span class="sending-state"><span class="spinner"></span> Sending...</span>';
+  btn.disabled  = true;
+  fetch('http://127.0.0.1:8000/api/bookings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(bookingData)
+  })
+  .then(res => res.json())
+  .then(() => showSuccess(ref))
+  .catch(() => alert('Something went wrong. Try again.'))
+  .finally(() => { btn.innerHTML = 'Confirm Booking 🌸'; btn.disabled = false; });
+}
+
+function showSuccess(ref) {
+  document.getElementById('successRef').textContent = `REF #${ref}`;
+  document.getElementById('step-3').classList.remove('active');
+  document.getElementById('bkSuccess').style.display = 'block';
+  for (let i = 1; i <= 3; i++) {
+    const s = document.getElementById(`si-${i}`);
+    s.classList.remove('active');
+    s.classList.add('done');
+  }
+}
+
+function resetForm() {
+  document.getElementById('bkSuccess').style.display = 'none';
+  curStep = 1;
+  selectedServices = [];
+  selDate = ''; selTime = '';
+  document.getElementById('step-1').classList.add('active');
+  ['firstName','lastName','phone','email','notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('hearAbout').value = '';
+  document.querySelectorAll('.srv-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  document.getElementById('runningTotal').innerHTML = '';
+  renderCal();
+  document.getElementById('si-1').classList.add('active');
+  document.getElementById('si-2').classList.remove('active','done');
+  document.getElementById('si-3').classList.remove('active','done');
+  loadServices();
+  loadStylists();
+}
+
+// INIT
+loadServices();
+loadStylists();
+loadReviews();
+</script>
+</body>
+</html>
